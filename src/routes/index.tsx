@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/portfolio/Hero";
-import { About, Education, Experience, Projects, Skills } from "@/components/portfolio/Sections";
+import { About, Education, Experience, Projects, Research, Skills } from "@/components/portfolio/Sections";
 import { Contact } from "@/components/portfolio/Contact";
 
 const title = "Sadia Zaman — Full-Stack Developer Portfolio";
@@ -44,6 +44,7 @@ function Index() {
       <Hero />
       <About />
       <Projects />
+      <Research />
       <Skills />
       <Education />
       <Experience />

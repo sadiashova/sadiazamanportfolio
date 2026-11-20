@@ -6,6 +6,8 @@ import { skillIcons } from "@/data/skillIcons";
 import { ProjectCard } from "./ProjectCard";
 import { Reveal, SectionHeading } from "./Reveal";
 
+export { Research } from "./Research";
+
 const wrap = "mx-auto max-w-6xl px-5";
 
 export function About() {

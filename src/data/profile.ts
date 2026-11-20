@@ -25,7 +25,7 @@ export const profile = {
  * and set this to "/sadia-zaman-resume.pdf". While empty, resume buttons
  * render as disabled "coming soon" buttons instead of a broken link.
  */
-export const RESUME_URL = "/sadia-zaman-resume.pdf";
+export const RESUME_URL = "/Sadia_Zaman_Full-stack-developer_Resume.pdf";
 
 export const highlights: { icon: LucideIcon; label: string }[] = [
   { icon: Code2, label: "Software Development" },
@@ -74,18 +74,39 @@ export type TimelineItem = {
 /** Edit titles/dates here once verified. */
 export const timeline: TimelineItem[] = [
   {
+    icon: FlaskConical,
+    kind: "Undergraduate Thesis",
+    title: "Designing Knowledge-Augmented Bangla Domain-specific Question Answering Systems using Large Language Model",
+    detail: "Undergraduate thesis research on domain-specific question answering systems for the Bangla language augmented with external knowledge representations and LLMs.",
+    badge: "Thesis · Ongoing",
+  },
+  {
+    icon: Globe2,
+    kind: "Research Presentation",
+    title: "Abstract Accepted — 13th SBAC 2026, Thailand",
+    detail: "“Bridging the Youth Skill–Employment Gap Through AI-Based Skill Matching and Personalized Learning Recommendations” accepted for presentation at the 13th Social Business Academia Conference.",
+    badge: "SBAC 2026",
+  },
+  {
+    icon: FileCheck2,
+    kind: "Research Presentation",
+    title: "Abstract Accepted (Oral) — ISRC 2026, Dhaka University",
+    detail: "“Interpretable Deep Learning Framework for Low-Resource Code-Mixed Bengali Cyberbullying Detection Using Explainable AI” accepted for oral presentation in Track 1: CS, AI & Data Science.",
+    badge: "ISRC 2026",
+  },
+  {
     icon: Megaphone,
     kind: "Leadership",
     title: "Campus Ambassador — Programming Hero",
-    detail: "Represented Programming Hero on campus, connecting fellow students with learning opportunities and events.",
+    detail: "Represented Programming Hero on campus (March 2025 – October 2025), driving community initiatives and connecting fellow students with technical learning opportunities.",
     badge: "Ambassador",
   },
   {
     icon: HandHeart,
-    kind: "Volunteering",
-    title: "Volunteer — HeroUnion 1.0 & HeroUnion 2.0",
-    detail: "Volunteered at both editions of HeroUnion, helping organize and run the events.",
-    badge: "Volunteer",
+    kind: "Volunteering & Event Operations",
+    title: "Lead of Guest Hospitality — HeroUnion 1.0 & 2.0",
+    detail: "Led guest hospitality operations for NOVA Team at HeroUnion 1.0 (450+ participants across 64 districts) and coordinated reception management at HeroUnion 2.0 at IUB (800+ attendees).",
+    badge: "Lead Volunteer",
   },
   {
     icon: Trophy,
@@ -98,35 +119,14 @@ export const timeline: TimelineItem[] = [
     icon: Rocket,
     kind: "AI Hackathon",
     title: "Phase 2 Qualifier — Team AI4U",
-    detail: "Advanced to the second qualifying stage of an AI hackathon.",
+    detail: "Advanced to the second qualifying stage of the AI4U AI Hackathon.",
     badge: "Phase 2",
   },
   {
-    icon: FlaskConical,
-    kind: "Thesis Research",
-    title: "AI & Large Language Models",
-    detail: "Ongoing undergraduate thesis research in Artificial Intelligence and Large Language Models.",
-    badge: "Ongoing",
-  },
-  {
-    icon: FileCheck2,
-    kind: "Research Abstract",
-    title: "Abstract accepted — ISRC, University of Dhaka Research Society",
-    detail: "An AI-related research abstract was accepted. This is an accepted abstract, not a published paper.",
-    badge: "Abstract accepted",
-  },
-  {
-    icon: Globe2,
-    kind: "Research Abstract",
-    title: "Abstract accepted — SBAC, Thailand",
-    detail: "An AI-related research abstract was accepted for SBAC in Thailand. Abstract acceptance only, not a full-paper publication.",
-    badge: "Abstract accepted",
-  },
-  {
     icon: Award,
-    kind: "Workshops & Certificates",
-    title: "Workshops and learning activities",
-    detail: "Participated in various workshops and learning activities, earning certificates through selected ones.",
+    kind: "Workshops & Certifications",
+    title: "Technical Workshops & Continuous Learning",
+    detail: "Participated in hands-on workshops in web development, machine learning, and cloud deployment, earning competitive certificates.",
   },
 ];
 
@@ -134,6 +134,7 @@ export const navLinks = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "research", label: "Research" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },

@@ -47,7 +47,11 @@ export function ResumeButton({ variant = "outline", className }: { variant?: "ou
     );
   }
   return (
-    <a href={RESUME_URL} download className={cn(btnBase, size, style, className)}>
+    <a
+      href={RESUME_URL}
+      download="Sadia_Zaman_Full-stack-developer_Resume.pdf"
+      className={cn(btnBase, size, style, className)}
+    >
       <FileDown className="h-4 w-4" />
       {variant === "small" ? "Resume" : "Download Resume"}
     </a>

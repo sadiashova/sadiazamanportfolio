@@ -18,6 +18,8 @@ export type ResearchItem = {
   keywords: string[];
   pdfUrl?: string;
   type: "conference" | "symposium" | "study" | "system";
+  /** True if Sadia presented this work at a conference or symposium. */
+  presented?: boolean;
 };
 
 export const thesis: ThesisInfo = {
@@ -39,6 +41,7 @@ export const thesis: ThesisInfo = {
 export const researchItems: ResearchItem[] = [
   {
     id: "sbac-skill-matching",
+    presented: true,
     title: "Bridging the Youth Skill–Employment Gap Through AI-Based Skill Matching and Personalised Learning Recommendations",
     authors: ["Sadia Zaman"],
     venue: "13th Social Business Academia Conference (SBAC 2026), Bangkok, Thailand",
@@ -58,6 +61,7 @@ export const researchItems: ResearchItem[] = [
   },
   {
     id: "isrc-cyberbullying-xai",
+    presented: true,
     title: "Interpretable Deep Learning Framework for Low-Resource Code-Mixed Bengali Cyberbullying Detection Using Explainable AI",
     authors: ["Sadia Zaman"],
     venue: "Track 1: Computer Science, AI & Data Science — International Student Research Conference (ISRC 2026), University of Dhaka Research Society",
@@ -76,6 +80,7 @@ export const researchItems: ResearchItem[] = [
   },
   {
     id: "ieee-flood-sar-mapping",
+    presented: true,
     title: "Sentinel-1 SAR-Based Flood Extent Mapping and Population Exposure Assessment in Sylhet and Sunamganj, Bangladesh",
     authors: ["Sadia Zaman", "Md. Tanvir Ahammed", "Muhammad Tasnimul Hasan"],
     venue: "IEEE CS BDC Symposium 2026",
@@ -95,6 +100,7 @@ export const researchItems: ResearchItem[] = [
   },
   {
     id: "ieee-url-phishing-limits",
+    presented: true,
     title: "The Limits of URL-Only Phishing Detection: A Lightweight Machine Learning Baseline and Its Governance Implications",
     authors: ["Muhammad Tasnimul Hasan", "Md. Tanvir Ahammed", "Sadia Zaman"],
     venue: "IEEE CS BDC Symposium 2026",
@@ -153,3 +159,6 @@ export const researchItems: ResearchItem[] = [
     pdfUrl: "/research/Spelling-Robust-Hate-Speech-Detection-Bangla.pdf",
   },
 ];
+
+/** Papers presented at conferences and symposiums. */
+export const presentedCount = researchItems.filter((r) => r.presented).length;

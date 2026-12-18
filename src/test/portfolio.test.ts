@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import { projects } from "@/data/projects";
 import { validateContact } from "@/components/portfolio/Contact";
+import { presentedCount } from "@/data/research";
 
 describe("portfolio", () => {
   it("has detail routes for every project with correct links", () => {
@@ -16,6 +17,9 @@ describe("portfolio", () => {
     expect(civic?.live).toBe("https://civicpulse-khaki.vercel.app/");
     expect(civic?.github).toBe("https://github.com/sadiashova/CIVICPULSE");
     expect(projects.find((p) => p.slug === "subsphere")?.github).toBe("https://github.com/sadiashova/SubSphere");
+  });
+  it("counts the four presented papers", () => {
+    expect(presentedCount).toBe(4);
   });
   it("rejects an invalid contact email", () => {
     expect(validateContact({ name: "Ann", email: "bad", subject: "Hello", message: "A long enough message" }).email).toBeDefined();

@@ -5,9 +5,9 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { IconType } from "react-icons";
 import { SiNextdotjs, SiNodedotjs, SiReact, SiTypescript } from "react-icons/si";
 import { TbBrain } from "react-icons/tb";
-import { profile, timeline } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { researchItems } from "@/data/research";
+import { presentedCount, researchItems } from "@/data/research";
 import { CountUp } from "./fx";
 import { ResumeButton, SocialIcons } from "./SocialIcons";
 
@@ -16,7 +16,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const stats = [
   { value: projects.length, label: "Live projects" },
   { value: researchItems.length, label: "Research papers" },
-  { value: timeline.filter((t) => t.kind === "Research Presentation").length, label: "Accepted abstracts" },
+  { value: presentedCount, label: "Presentations" },
 ];
 
 /** Types each role letter by letter, pauses, deletes it, then types the next. */

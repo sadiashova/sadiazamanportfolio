@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { Check, Copy, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { profile } from "@/data/profile";
 import { Reveal } from "./Reveal";
@@ -14,12 +14,25 @@ export function validateContact(v: { name: string; email: string; subject: strin
   return e;
 }
 
-const field = "w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none";
+const placeholders = { name: "Your name", email: "you@example.com", subject: "Internship opportunity, collaboration…" } as const;
+
+const field = "w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm placeholder:text-muted-foreground/70 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 aria-[invalid=true]:border-destructive";
 
 export function Contact() {
   const [values, setValues] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"" | "opened">("");
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
 
   const onSubmit = (ev: FormEvent) => {
     ev.preventDefault();
@@ -46,14 +59,29 @@ export function Contact() {
         <Reveal>
           <p className="eyebrow mb-3">Contact</p>
           <h2 className="text-3xl font-bold leading-tight sm:text-5xl">Have a project in mind? <span className="text-gradient">Let's connect.</span></h2>
-          <p className="mt-4 text-muted-foreground">Open to internships, collaborations, and conversations about software and AI.</p>
+          <p className="mt-4 text-muted-foreground">Open to internships, junior developer roles, research collaborations, and conversations about software and AI.</p>
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1.5 text-sm text-success">
+            <span className="h-2 w-2 rounded-full bg-success" /> Available for opportunities
+          </div>
           <ul className="mt-8 space-y-3">
             {contacts.map(({ Icon, label, href, ext }) => (
               <li key={label}>
                 {href ? (
-                  <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group inline-flex items-center gap-3 text-foreground/85 hover:text-foreground">
-                    <span className="grid h-10 w-10 place-items-center rounded-full border border-border group-hover:border-primary"><Icon className="h-4 w-4" /></span>{label}
-                  </a>
+                  <span className="inline-flex items-center gap-2">
+                    <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group inline-flex items-center gap-3 text-foreground/85 hover:text-foreground">
+                      <span className="grid h-10 w-10 place-items-center rounded-full border border-border transition group-hover:border-primary"><Icon className="h-4 w-4" /></span>{label}
+                    </a>
+                    {Icon === Mail && (
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        aria-label={copied ? "Email copied" : "Copy email address"}
+                        className="grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition hover:bg-secondary hover:text-foreground"
+                      >
+                        {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
+                      </button>
+                    )}
+                  </span>
                 ) : (
                   <span className="inline-flex items-center gap-3 text-foreground/85">
                     <span className="grid h-10 w-10 place-items-center rounded-full border border-border"><Icon className="h-4 w-4" /></span>{label}
@@ -68,13 +96,13 @@ export function Contact() {
             {(["name", "email", "subject"] as const).map((k) => (
               <div key={k}>
                 <label htmlFor={k} className="mb-1.5 block text-sm font-medium capitalize">{k}</label>
-                <input id={k} type={k === "email" ? "email" : "text"} value={values[k]} onChange={set(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `${k}-err` : undefined} className={field} />
+                <input id={k} autoComplete={k === "subject" ? "off" : k} placeholder={placeholders[k]} type={k === "email" ? "email" : "text"} value={values[k]} onChange={set(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `${k}-err` : undefined} className={field} />
                 {errors[k] && <p id={`${k}-err`} className="mt-1 text-xs text-destructive">{errors[k]}</p>}
               </div>
             ))}
             <div>
               <label htmlFor="message" className="mb-1.5 block text-sm font-medium">Message</label>
-              <textarea id="message" rows={5} value={values.message} onChange={set("message")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} className={field} />
+              <textarea id="message" rows={5} placeholder="Tell me a little about the role, project, or idea…" value={values.message} onChange={set("message")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} className={field} />
               {errors.message && <p id="message-err" className="mt-1 text-xs text-destructive">{errors.message}</p>}
             </div>
             <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-3 font-semibold text-primary-foreground transition hover:brightness-110">

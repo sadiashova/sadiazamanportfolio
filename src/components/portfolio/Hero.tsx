@@ -1,7 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
-import { profile } from "@/data/profile";
+import { profile, timeline } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { researchItems } from "@/data/research";
 import sadia from "@/assets/sadia.jpeg.asset.json";
 import { ResumeButton, SocialIcons } from "./SocialIcons";
 
@@ -13,14 +15,14 @@ function RoleCycler() {
   }, []);
   return (
     <span className="relative inline-flex h-8 overflow-hidden align-bottom">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={profile.roles[i]}
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="text-gradient font-semibold"
+          className="text-gradient inline-block whitespace-nowrap font-semibold"
         >
           {profile.roles[i]}
         </motion.span>
@@ -28,6 +30,12 @@ function RoleCycler() {
     </span>
   );
 }
+
+const stats = [
+  { value: projects.length, label: "Live projects" },
+  { value: researchItems.length, label: "Research papers" },
+  { value: timeline.filter((t) => t.kind === "Research Presentation").length, label: "Accepted abstracts" },
+];
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -70,6 +78,15 @@ export function Hero() {
               <SocialIcons />
               <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin className="h-4 w-4" />{profile.location}</span>
             </div>
+            <dl className="mt-10 grid max-w-md grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card/40 backdrop-blur">
+              {stats.map((s) => (
+                <div key={s.label} className="px-4 py-3 text-center">
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-display text-2xl font-bold text-gradient sm:text-3xl">{s.value}</dd>
+                  <dd className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
         </div>
 

@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import { CalendarClock, GraduationCap, Layers, MapPin, Sparkles } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Github, GraduationCap, Layers, MapPin, Sparkles } from "lucide-react";
 import { education, highlights, profile, skillGroups, timeline } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { featuredProject, otherProjects, projects } from "@/data/projects";
 import { skillIcons } from "@/data/skillIcons";
-import { ProjectCard } from "./ProjectCard";
+import { FeaturedProjectCard, ProjectCard } from "./ProjectCard";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export { Research } from "./Research";
@@ -37,9 +37,27 @@ export function Projects() {
   return (
     <section id="projects" className="py-24">
       <div className={wrap}>
-        <SectionHeading title={<>Projects I've <span className="text-gradient">built.</span></>} intro="Three full-stack projects — each with a live demo, source code, and a detailed write-up." />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading
+            eyebrow="Selected work"
+            title={<>Projects I've <span className="text-gradient">built.</span></>}
+            intro={`${projects.length} full-stack projects, each deployed and live. Every one has a working demo, public source code, and a short case study.`}
+            className="mb-0"
+          />
+          <Reveal>
+            <a
+              href={`${profile.github}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition hover:border-primary hover:text-foreground"
+            >
+              <Github className="h-4 w-4" /> All repositories <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </Reveal>
+        </div>
+        <FeaturedProjectCard project={featuredProject} />
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {otherProjects.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
         </div>
       </div>
     </section>

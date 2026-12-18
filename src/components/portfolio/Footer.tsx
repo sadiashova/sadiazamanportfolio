@@ -23,9 +23,12 @@ export function Footer() {
         </ul>
         <SocialIcons />
       </div>
-      <p className="border-t border-border py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {profile.name}. All rights reserved.
-      </p>
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+          <p>Built with React, TanStack Start &amp; Tailwind CSS</p>
+        </div>
+      </div>
     </footer>
   );
 }

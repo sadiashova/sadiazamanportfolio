@@ -6,12 +6,15 @@ import { projects } from "@/data/projects";
 import { validateContact } from "@/components/portfolio/Contact";
 
 describe("portfolio", () => {
-  it("has detail routes for all three projects with correct links", () => {
+  it("has detail routes for every project with correct links", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    for (const slug of ["silentalert", "gatherly", "subsphere"]) {
+    for (const slug of ["civicpulse", "silentalert", "gatherly", "subsphere"]) {
       expect(router.matchRoutes(`/projects/${slug}`).at(-1)?.routeId).toBe("/projects/$slug");
     }
     expect(projects.find((p) => p.slug === "gatherly")?.live).toBe("https://gatherly-nine-alpha.vercel.app/");
+    const civic = projects.find((p) => p.slug === "civicpulse");
+    expect(civic?.live).toBe("https://civicpulse-khaki.vercel.app/");
+    expect(civic?.github).toBe("https://github.com/sadiashova/CIVICPULSE");
     expect(projects.find((p) => p.slug === "subsphere")?.github).toBe("https://github.com/sadiashova/SubSphere");
   });
   it("rejects an invalid contact email", () => {

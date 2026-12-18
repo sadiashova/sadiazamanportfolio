@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -16,9 +17,9 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   );
 }
 
-export function SectionHeading({ eyebrow, title, intro }: { eyebrow?: string; title: ReactNode; intro?: string }) {
+export function SectionHeading({ eyebrow, title, intro, className }: { eyebrow?: string; title: ReactNode; intro?: string; className?: string }) {
   return (
-    <Reveal className="mb-12 max-w-2xl">
+    <Reveal className={cn("mb-12 max-w-2xl", className)}>
       {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
       <h2 className="text-3xl font-bold leading-tight sm:text-5xl">{title}</h2>
       {intro && <p className="mt-4 text-muted-foreground">{intro}</p>}

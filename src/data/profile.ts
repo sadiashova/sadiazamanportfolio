@@ -38,7 +38,7 @@ export const highlights: { icon: LucideIcon; label: string }[] = [
 
 /** Only technologies verified in Sadia's project repositories. Add more as confirmed. */
 export const skillGroups: { title: string; items: string[] }[] = [
-  { title: "Frontend Development", items: ["HTML", "CSS", "Tailwind CSS", "React", "Next.js", "Chart.js"] },
+  { title: "Frontend Development", items: ["HTML", "CSS", "Tailwind CSS", "React", "Next.js", "Chart.js", "Recharts"] },
   { title: "Backend Development", items: ["Node.js", "Express", "REST APIs", "JWT Auth", "Firebase Auth"] },
   { title: "Programming Languages", items: ["JavaScript", "TypeScript", "C++ (Arduino)"] },
   { title: "Databases", items: ["MongoDB", "Mongoose", "Prisma", "SQLite"] },

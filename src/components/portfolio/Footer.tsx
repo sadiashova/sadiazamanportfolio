@@ -16,8 +16,8 @@ export function Footer() {
         </div>
         <ul className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
           {navLinks.map((l) => (
-            <li key={l.id}>
-              <Link to="/" hash={l.id} className="text-muted-foreground hover:text-foreground">{l.label}</Link>
+            <li key={l.to}>
+              <Link to={l.to} className="text-muted-foreground transition-colors hover:text-foreground">{l.label}</Link>
             </li>
           ))}
         </ul>

@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/portfolio/Hero";
-import { About, Education, Experience, Projects, Research, Skills } from "@/components/portfolio/Sections";
-import { Contact } from "@/components/portfolio/Contact";
+import { ContactCTA, FeaturedWork, ResearchTeaser, TechMarquee, WhatIDo } from "@/components/portfolio/Home";
+import { Page } from "@/components/portfolio/fx";
+import { SITE_URL, pageHead } from "@/lib/seo";
 
 const title = "Sadia Zaman — Full-Stack Developer Portfolio";
 const description =
@@ -9,16 +10,7 @@ const description =
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
+    ...pageHead({ title, description, path: "/" }),
     scripts: [
       {
         type: "application/ld+json",
@@ -30,6 +22,8 @@ export const Route = createFileRoute("/")({
           email: "mailto:sadiazaman485@gmail.com",
           address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
           alumniOf: "Manarat International University",
+          url: SITE_URL,
+          image: `${SITE_URL}/images/sadia.jpg`,
           sameAs: ["https://github.com/sadiashova", "https://www.linkedin.com/in/sadia-zaman-b5861b2ba/"],
         }),
       },
@@ -40,15 +34,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <>
+    <Page>
       <Hero />
-      <About />
-      <Projects />
-      <Research />
-      <Skills />
-      <Education />
-      <Experience />
-      <Contact />
-    </>
+      <TechMarquee />
+      <WhatIDo />
+      <FeaturedWork />
+      <ResearchTeaser />
+      <ContactCTA />
+    </Page>
   );
 }

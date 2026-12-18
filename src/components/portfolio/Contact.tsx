@@ -18,7 +18,8 @@ const placeholders = { name: "Your name", email: "you@example.com", subject: "In
 
 const field = "w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm placeholder:text-muted-foreground/70 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 aria-[invalid=true]:border-destructive";
 
-export function Contact() {
+export function Contact({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const [values, setValues] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"" | "opened">("");
@@ -54,11 +55,18 @@ export function Contact() {
   const set = (k: keyof typeof values) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
   return (
-    <section id="contact" className="py-24">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
+    <section id="contact" className={standalone ? "relative overflow-hidden pt-32 pb-24 md:pt-40" : "py-24"}>
+      {standalone && (
+        <>
+          <div aria-hidden className="grid-lines absolute inset-0" />
+          <div aria-hidden className="animate-drift absolute -left-32 top-0 h-80 w-80 rounded-full bg-primary/25 blur-3xl" />
+          <div aria-hidden className="animate-drift absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-accent/15 blur-3xl [animation-delay:-7s]" />
+        </>
+      )}
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
         <Reveal>
           <p className="eyebrow mb-3">Contact</p>
-          <h2 className="text-3xl font-bold leading-tight sm:text-5xl">Have a project in mind? <span className="text-gradient">Let's connect.</span></h2>
+          <Heading className="text-4xl font-extrabold leading-tight sm:text-6xl">Have a project in mind? <span className="text-gradient animate-gradient">Let's connect.</span></Heading>
           <p className="mt-4 text-muted-foreground">Open to internships, junior developer roles, research collaborations, and conversations about software and AI.</p>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1.5 text-sm text-success">
             <span className="h-2 w-2 rounded-full bg-success" /> Available for opportunities

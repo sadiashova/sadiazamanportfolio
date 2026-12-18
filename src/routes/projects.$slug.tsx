@@ -33,7 +33,7 @@ export const Route = createFileRoute("/projects/$slug")({
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-5 py-40 text-center">
       <h1 className="text-4xl font-bold">Project not found</h1>
-      <Link to="/" hash="projects" className="mt-6 inline-flex items-center gap-2 text-primary"><ArrowLeft className="h-4 w-4" /> Back to Projects</Link>
+      <Link to="/projects" className="mt-6 inline-flex items-center gap-2 text-primary"><ArrowLeft className="h-4 w-4" /> Back to Projects</Link>
     </div>
   ),
   component: ProjectPage,
@@ -63,7 +63,7 @@ function ProjectPage() {
       <div aria-hidden className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
       <div className="relative mx-auto max-w-5xl px-5">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Link to="/" hash="projects" className="inline-flex items-center gap-1.5 hover:text-foreground">
+          <Link to="/projects" className="inline-flex items-center gap-1.5 hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Projects
           </Link>
           <span aria-hidden>/</span>

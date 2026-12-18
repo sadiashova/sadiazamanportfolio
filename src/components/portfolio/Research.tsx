@@ -119,11 +119,11 @@ function ResearchCard({ item, index }: { item: ResearchItem; index: number }) {
   );
 }
 
-export function Research() {
+export function Research({ hideHeading = false }: { hideHeading?: boolean }) {
   return (
-    <section id="research" className="py-24">
+    <section id="research" className={hideHeading ? "pb-24" : "py-24"}>
       <div className={wrap}>
-        <SectionHeading
+        {!hideHeading && <SectionHeading
           eyebrow="Academic & Applied Research"
           title={
             <>
@@ -131,7 +131,7 @@ export function Research() {
             </>
           }
           intro="Undergraduate thesis investigation in LLMs, peer-reviewed symposium abstracts, and machine learning research applied to natural language processing and geospatial data."
-        />
+        />}
 
         {/* Standout Featured Card: Thesis */}
         <Reveal>

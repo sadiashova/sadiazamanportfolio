@@ -1,7 +1,3 @@
-import silentalertImg from "@/assets/silentalert.jpg.asset.json";
-import gatherlyImg from "@/assets/gatherly.jpg.asset.json";
-import subsphereImg from "@/assets/subsphere.jpg.asset.json";
-
 export type ProjectMetric = { value: string; label: string };
 
 export type Project = {
@@ -82,7 +78,7 @@ export const projects: Project[] = [
     ],
     summary:
       "An IoT acoustic noise-monitoring platform that tracks sound levels in quiet zones and flags threshold violations on a live dashboard.",
-    image: silentalertImg.url,
+    image: "/images/silentalert.jpg",
     github: "https://github.com/sadiashova/SilentAlert",
     live: "https://gorgeous-biscotti-3a4c6a.netlify.app/",
     stack: ["JavaScript", "Tailwind CSS", "Chart.js", "Node.js", "Express", "MongoDB", "JWT", "Firebase Auth", "Arduino (C++)"],
@@ -119,7 +115,7 @@ export const projects: Project[] = [
     ],
     summary:
       "A responsive app for discovering local gatherings, with search, category and price filters, detail pages, and signed-in management screens.",
-    image: gatherlyImg.url,
+    image: "/images/gatherly.jpg",
     github: "https://github.com/sadiashova/Gatherly",
     live: "https://gatherly-nine-alpha.vercel.app/",
     stack: ["Next.js (App Router)", "React", "JavaScript", "CSS", "Firebase"],
@@ -154,7 +150,7 @@ export const projects: Project[] = [
     ],
     summary:
       "A full-stack subscription-box store with one-time or subscribe-and-save checkout, order tracking, and a subscription management dashboard.",
-    image: subsphereImg.url,
+    image: "/images/subsphere.jpg",
     github: "https://github.com/sadiashova/SubSphere",
     live: "https://sub-sphere-five.vercel.app/",
     stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Prisma", "SQLite", "REST API Routes"],

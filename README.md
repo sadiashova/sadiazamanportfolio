@@ -1,34 +1,43 @@
-# Sadiazamanportfolio
+# Sadia Zaman — Portfolio
 
-Technology Stack Requirements
+Personal portfolio of Sadia Zaman, a final-year CSE student and full-stack developer from Dhaka, Bangladesh.
 
-Build the portfolio using Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and Lucide React. Use reusable components, clean project structure, responsive layouts, and accessible UI.
+**Live site:** https://sadiazamanportfolio.vercel.app
 
-Implement dedicated project detail routes for SilentAlert, Gatherly, and SubSphere. Keep project information in structured data so it can be updated easily. Optimize metadata, performance, and SEO.
+## Tech stack
 
-Use my uploaded professional photograph as the profile image. Add subtle animations, elegant transitions, interactive project cards, and a mobile-friendly navbar.
+- [TanStack Start](https://tanstack.com/start) (React 19, server-side rendering, file-based routing)
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion for animations
+- Lucide React and React Icons
+- Deployed on Vercel
 
-The website must be fully functional and ready for free deployment on Vercel. Do not leave unfinished pages, fake buttons, broken links, or placeholder content where verified information is available.
+## Project structure
 
-This project was built with [Lovable](https://lovable.dev).
+```
+src/
+  data/                 # All content: profile, skills, timeline, projects, research
+  components/portfolio/ # Page sections (Hero, Projects, Research, Contact, ...)
+  routes/               # Home page and /projects/$slug case-study pages
+public/
+  images/               # Profile photo and project screenshots
+  research/             # Research paper PDFs
+```
 
-**Live app**: https://sadiazamanportfolio.lovable.app
+To update content, such as adding a project or a paper, edit the files in `src/data/`. Components only render that data.
 
-## Build with Lovable
+## Run locally
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/561b7bf7-4f11-4994-a932-30e337b5e963).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js 20 or later.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
+npm run test     # run the tests
+npm run build    # production build
 ```
+
+## Deployment
+
+The site deploys automatically on Vercel: every push to `main` builds and publishes a new version.

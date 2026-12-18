@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { profile, timeline } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { researchItems } from "@/data/research";
-import sadia from "@/assets/sadia.jpeg.asset.json";
 import { ResumeButton, SocialIcons } from "./SocialIcons";
 
 function RoleCycler() {
@@ -99,8 +98,8 @@ export function Hero() {
           <div aria-hidden className="absolute -inset-4 rounded-[2.5rem_6rem_2.5rem_2.5rem] bg-gradient-brand opacity-40 blur-2xl transition group-hover:opacity-60" />
           <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-[2rem_5rem_2rem_2rem] border border-accent/40" />
           <div className="relative overflow-hidden rounded-[2rem_5rem_2rem_2rem] border border-border bg-card shadow-glow">
-            {/* Profile photo — replace src/assets/sadia.jpeg.asset.json to change it */}
-            <img src={sadia.url} alt="Portrait of Sadia Zaman" className="aspect-[4/5] w-full object-cover object-[50%_20%] transition duration-700 group-hover:scale-[1.03]" />
+            {/* Profile photo — replace public/images/sadia.jpg to change it */}
+            <img src="/images/sadia.jpg" alt="Portrait of Sadia Zaman" className="aspect-[4/5] w-full object-cover object-[50%_20%] transition duration-700 group-hover:scale-[1.03]" />
           </div>
           <div className="glass absolute -bottom-5 -left-5 rounded-2xl px-4 py-3">
             <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Currently</p>
